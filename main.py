@@ -150,7 +150,7 @@ class MainWindow(QMainWindow):
         self.table.setSortingEnabled(False)
         self.table.setAlternatingRowColors(True)
         self.table.verticalHeader().setVisible(False)  # Remove coluna numerada e canto superior esquerdo
-        self.table.setStyleSheet("QTableWidget { alternate-background-color: #283144; selection-background-color: #355b95; selection-color: white; } QTableWidget::item { color: #e9edf5; } QTableWidget::item:selected { background: #355b95; color: white; }")
+        self.table.setStyleSheet("QTableWidget { alternate-background-color: #25262B; selection-background-color: #710B19; selection-color: white; } QTableWidget::item { color: #C7CBD2; } QTableWidget::item:selected { background: #710B19; color: white; }")
         self.table.setToolTip('Ordenado por compatibilidade estimada; confirme a sincronização no player.')
         layout.addWidget(self.table)
         self.get_selected = QPushButton('Baixar legenda selecionada')
@@ -162,19 +162,20 @@ class MainWindow(QMainWindow):
         self.log.setReadOnly(True)
         self.log.setMaximumHeight(145)
         layout.addWidget(self.log)
-        self.setStyleSheet('''QWidget { background: #171b24; color: #e9edf5; font-size: 13px; }
-            QPushButton { background: #344c7d; border: 0; border-radius: 6px; padding: 10px; }
-            QPushButton:hover { background: #4565a5; }
-            QPushButton:disabled { background: #353945; color: #8e929b; }
-            QComboBox, QTableWidget, QTextEdit { background: #222835; border: 1px solid #394154; border-radius: 5px; padding: 4px; }
-            QTableWidget { alternate-background-color: #283144; selection-background-color: #355b95; selection-color: #ffffff; gridline-color: #394154; }
-            QTableWidget::item { background-color: #222835; color: #e9edf5; }
-            QTableWidget::item:alternate { background-color: #283144; color: #e9edf5; }
-            QTableWidget::item:selected { background-color: #355b95; color: #ffffff; }
-            QHeaderView::section { background: #2c3547; color: #e9edf5; padding: 6px; border: 1px solid #394154; }
-            QTableCornerButton::section { background: #2c3547; border: 1px solid #394154; }
-            QProgressBar { border: 1px solid #394154; border-radius: 5px; text-align: center; }
-            QProgressBar::chunk { background: #5287d7; }''')
+        self.setStyleSheet('''QWidget { background: #111216; color: #C7CBD2; font-size: 13px; }
+            QPushButton { background: #C81024; color: #FFFFFF; border: 0; border-radius: 6px; padding: 10px; }
+            QPushButton:hover { background: #E01930; }
+            QPushButton:disabled { background: #55202A; color: #BBA9AC; }
+            QComboBox QAbstractItemView { background: #22252D; color: #C7CBD2; selection-background-color: #710B19; selection-color: #FFFFFF; }
+            QComboBox, QTableWidget, QTextEdit { background: #22252D; border: 1px solid #393A40; border-radius: 5px; padding: 4px; }
+            QTableWidget { alternate-background-color: #25262B; selection-background-color: #710B19; selection-color: #ffffff; gridline-color: #393A40; }
+            QTableWidget::item { background-color: #22252D; color: #C7CBD2; }
+            QTableWidget::item:alternate { background-color: #25262B; color: #C7CBD2; }
+            QTableWidget::item:selected { background-color: #710B19; color: #ffffff; }
+            QHeaderView::section { background: #1C1D22; color: #C7CBD2; padding: 6px; border: 1px solid #393A40; }
+            QTableCornerButton::section { background: #1C1D22; border: 1px solid #393A40; }
+            QProgressBar { border: 1px solid #393A40; border-radius: 5px; text-align: center; }
+            QProgressBar::chunk { background: #C81024; border-radius: 4px; }''')
 
     def pick_files(self):
         files, _ = QFileDialog.getOpenFileNames(self, 'Selecionar vídeos', '', 'Vídeos (*.mkv *.mp4 *.avi *.mov *.wmv *.m4v *.ts *.webm)')
@@ -230,8 +231,8 @@ class MainWindow(QMainWindow):
             for col, value in enumerate((Path(path).name, item['provider'], item['release'], item['language'], str(item['score']))):
                 cell = QTableWidgetItem(value)
                 cell.setFlags(cell.flags() & ~Qt.ItemFlag.ItemIsEditable)
-                cell.setForeground(QBrush(QColor('#e9edf5')))
-                cell.setBackground(QBrush(QColor('#222835' if row % 2 == 0 else '#283144')))
+                cell.setForeground(QBrush(QColor('#C7CBD2')))
+                cell.setBackground(QBrush(QColor('#22252D' if row % 2 == 0 else '#25262B')))
                 self.table.setItem(row, col, cell)
         self.get_selected.setEnabled(bool(self.matches))
         self.log.append(f'  Exibidas {len(rows)} opções para {Path(path).name} (ordem de compatibilidade estimada).')
