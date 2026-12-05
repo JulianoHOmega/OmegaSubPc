@@ -94,7 +94,7 @@ class Worker(QObject):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle('OmegaSub — Legendas PT-BR')
+        self.setWindowTitle('OmegaSub')
         self.setWindowIcon(QIcon(str(resource_path('assets/omegasub.png'))))
         self.resize(940, 660)
         self.paths = []
@@ -105,8 +105,8 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(root)
         layout = QVBoxLayout(root)
         layout.setSpacing(10)
-        title = QLabel('🎬  OmegaSub  ·  Legendas PT-BR')
-        title.setStyleSheet('font-size: 24px; font-weight: 700;')
+        title = QLabel('<span style="color: #C81024; font-size: 32px; font-weight: 700;">Ω</span>&nbsp;&nbsp;<span style="color: #C7CBD2; font-size: 22px; font-weight: 400;">OmegaSub</span>')
+        title.setTextFormat(Qt.TextFormat.RichText)
         layout.addWidget(title)
         line = QHBoxLayout()
         self.file_btn = QPushButton('Selecionar vídeos')
